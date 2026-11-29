@@ -159,7 +159,7 @@ Everything below is generated from the IDoc editor's own catalog, the same
 tables its @-menu and linter use. If a directive is not listed here, it does
 not exist: do not invent one.
 
-315 directives, 55 question kinds.
+331 directives, 57 question kinds.
 
 Conventions in this list: `block` means the directive takes a body that must be
 closed (by the closer named). `args:` lists the named arguments it accepts;
@@ -255,7 +255,7 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   e.g. `@newpage`
 - `@next` — The item marker inside @multicol — identical to @item, both spellings read naturally.
   e.g. `@next`
-- `@pack` (block, closed by `@end`) — A shared document's tail — every stylesheet, include, picture and data file the document needs, appended as ONE block so the file opens the same on any machine. Nobody writes this by hand: File → Share as one file makes it, and on the receiving side the quiet switch beside the mode badge (Use idoc) unpacks it into a folder. Text entries are stored with every @ doubled; pictures are base64.
+- `@pack` (block, closed by `@end`) — A shared document's tail — every stylesheet, include, picture and data file the document needs, appended as ONE block so the file opens the same on any machine. Nobody writes this by hand: File → Send a copy makes it, and on the receiving side the quiet switch beside the mode badge (Use idoc) unpacks it into a folder. Text entries are stored with every @ doubled; pictures are base64.
   args: `v` (the pack format version — the snapshot reader's SNAPSHOT_VERSION; a build refuses a v it does not know); `mode` (edit = Use idoc unpacks a working folder; view = the file opens in the reader and offers a copy); `sha` (SHA-256 of the body — two files with one sha are the same share)
   ```
   @pack(v=1, mode=edit, sha=0000)
@@ -314,6 +314,13 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
 
 - `@b` — Bold text — @b{like this}. Aliases: `@strong`.
   e.g. `@b{bold}`
+- `@callout` (block, closed by `@end`) — A tinted note box with a title, around ordinary content.
+  args: `tone=note|tip|warn|danger` (note / tip / warn / danger — the tint (a bare tone name works too; default note)); `title` (the bold first line (or the first positional))
+  ```
+  @callout(Watch out, tone=warn)
+  content
+  @end
+  ```
 - `@center` (block, closed by `@end`) — Centre a block of content.
   ```
   @center
@@ -343,11 +350,7 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
 - `@endrow` — Closes a @row. Optional — the next @row or the end of the table closes it anyway.
   e.g. `@endrow`
 - `@enum` (block, closed by `@end`) — Short spelling of @enumerate / @ol. Aliases: `@ol`.
-  ```
-  @enum
-  @item First
-  @end
-  ```
+  e.g. `@enum(First, Second)`
 - `@enumerate` (block, closed by `@end`) — LaTeX spelling of @ol — a numbered list. Aliases: `@ol`.
   ```
   @enumerate
@@ -476,6 +479,13 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   e.g. `@theme(nord)`
 - `@todo` — A note to yourself: shown in the preview's margin while you write, left out of every PDF, Word and EPUB file automatically. Saving a PDF lists the ones still in the document.
   e.g. `The gain is 12 dB @todo(Check this value) at 1 kHz.`
+- `@toggle` (block, closed by `@end`) — A section that folds open when its summary line is clicked.
+  args: `open` (start open on screen (flag; it always prints open)); `title` (the summary line (or the first positional; default Details))
+  ```
+  @toggle(Summary, open)
+  content
+  @end
+  ```
 - `@u` — Underlined text — and with a look, up to @end: wave, double, dotted, dashed, thick (and a colour).
   e.g. `@u(underlined)`
 - `@ul` (block, closed by `@end`) — A bulleted list — one item per line, or @item per entry. Lists nest. Aliases: `@itemize`.
@@ -536,7 +546,6 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   ```
   @optset(units)
   V, A, W
-  @end
   ```
 - `@q` — A question or a blank. The kind is the first argument — see the question-kind list for all 40+ forms.
   args: `pts` (points this question is worth); `partial` (partial-credit rule); `grading=all|any|first` (all/any/first); `penalty` (points removed for a wrong answer); `shuffle` (shuffle options (flag)); `label` (for @qref); `boxes` (the printed scan form gives this write-in one answer box per ;-part of the answer, each graded separately: @q(f: x=2; y=3, boxes) — boxes=N pins the count); `w` (widget width (e.g. 300px) — or drag the grip); `h` (widget height)
@@ -573,9 +582,15 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   @end
   ```
 - `@cbm` (block, closed by `@end`) — Alias of @confidence — certainty-based marking. Aliases: `@confidence`.
-  e.g. `@cbm … @end`
+  ```
+  @cbm
+  How sure are you of your answer?
+  ```
 - `@confidence` (block, closed by `@end`) — Certainty-based marking: the student rates their confidence, and calibration is scored.
-  e.g. `@confidence … @end`
+  ```
+  @confidence
+  How sure are you of your answer?
+  ```
 - `@hint` (block, closed by `@end`) — A hint ladder shown after a question — one hint per line, revealed one at a time.
   args: `penalty` (points off per hint revealed)
   ```
@@ -607,11 +622,6 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   @solution
   def total(xs):
       return sum(xs)
-  @end
-  @tests
-  <<< 1 2 3
-  <<< 4 5
-  @end
   @end
   ```
 - `@tol` — Short spelling of @tolerance. Aliases: `@tolerance`.
@@ -893,7 +903,7 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
 - `@cell` (block, closed by `@end`) — One runnable notebook cell; a bare @cell inherits the previous cell's language. Inside a @table it means the other kind of cell — one cell of an explicit @row, holding anything, newlines and all.
   e.g. `@cell(python) … @end`
 - `@code` (block, closed by `@end`) — The one command for code. @code(python) … @end is a listing; add run for a Run button, edit for an editor, and @q(...) inside for gradeable blanks. @code(file=x.c) … @end reads the code from a file (its @q markers and @solution as @inc reads them). width=50% / height=12cm size it, a plain width=80 is columns. @code(octo, run) is the Octo studio (@octo). The older names (@codeblock, @listing, @codex, @incsyntax, @inlinecode, @codebox, @shellbox) still work and mean the same thing. Aliases: `@codeblock` `@listing` `@codex` `@incsyntax` `@inlinecode` `@codebox` `@shellbox`.
-  args: `text` (inline @code(text): the code itself, when it is not the first argument); `file` (show (and run) a source file instead of the body: @code(file=first.sv, run)); `language` (language for highlighting and for running it); `run` (make it runnable (flag)); `expect` (expected output (graded)); `tol` (tolerance); `tests` (hidden test checks — inline, or a file: tests=sv/alu_tb.sv (a Verilog testbench compiled with the student's module)); `pts` (points this exercise is worth; without it, a checked block right after @qc(P) is that question and takes P); `lines` (scan form: ruled lines for the handwritten answer (default: twice the starter, 8 to 30)); `time` (live class: how long it stays open once the teacher opens it (5m, 90s)); `stdin` (input fed to the program); `submit` (server = submittable); `timeout` (seconds before it is stopped); `width` (editor cols); `height` (editor rows); `fs` (this block's code text size, in points (fs=9) — on screen and in the PDF; the A−/A+ buttons write it); `active` (editable lines); `debug` (per-test grading (flag)); `caption` (caption under the listing); `label` (name for @ref to point at); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it))
+  args: `manual` (a reactive notebook cell that runs only from its own Run: a change it reads marks it stale); `hide` (a notebook cell's code hidden (a reader may Show code); hide=lock: hidden for good); `show` (a notebook cell's code shown though the notebook says code=hide); `as` (as=top on a SQL notebook cell: the name its result table goes by); `sel` (sel=picked on a notebook cell: its Octo or matplotlib figure can be chosen from; a reactive notebook reads picked and picked_i); `text` (inline @code(text): the code itself, when it is not the first argument); `file` (show (and run) a source file instead of the body: @code(file=first.sv, run)); `language` (language for highlighting and for running it); `run` (make it runnable (flag)); `expect` (expected output (graded)); `tol` (tolerance); `tests` (hidden test checks — inline, or a file: tests=sv/alu_tb.sv (a Verilog testbench compiled with the student's module)); `pts` (points this exercise is worth; without it, a checked block right after @qc(P) is that question and takes P); `lines` (scan form: ruled lines for the handwritten answer (default: twice the starter, 8 to 30)); `time` (live class: how long it stays open once the teacher opens it (5m, 90s)); `stdin` (input fed to the program); `submit` (server = submittable); `timeout` (seconds before it is stopped); `width` (editor cols); `height` (editor rows); `fs` (this block's code text size, in points (fs=9) — on screen and in the PDF; the A−/A+ buttons write it); `active` (editable lines); `debug` (per-test grading (flag)); `caption` (caption under the listing); `label` (name for @ref to point at); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it))
   ```
   @code(python)
   print(1)
@@ -932,10 +942,11 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
 - `@listing` (block, closed by `@end`) — An older name for @code(lang) … @end. Aliases: `@codeblock`.
   e.g. `@listing(c) … @end`
 - `@notebook` (block, closed by `@end`) — A Jupyter/Colab-style notebook — cells sharing one kernel.
-  args: `time` (live class: how long it stays open once the teacher opens it); `kernel` (python / js); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it))
+  args: `code` (code=hide: every cell's code hidden, a reader may Show code; code=lock: hidden for good); `reactive` (a change runs every cell that depends on it, in dependency order; values cross languages); `time` (live class: how long it stays open once the teacher opens it); `kernel` (python / js); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it))
   ```
   @notebook(kernel=python)
-  @cell … @end
+  @cell
+  print(1)
   @end
   ```
 - `@path` — Where files of one kind are looked for, in order: @path(img: img/01basic, img). Kinds: img (pictures), code (@inc, @code file=, tests=), style (@style) and data (charts, drawings, .bib). Each folder is tried in turn, then the document's own folder, and nothing else: a file in none of them is an error that names every place looked, never a guess from elsewhere. A later @path for a kind replaces the earlier one; in a course stylesheet it sets the folders for every paper. ./x, ../x and /x are taken as written.
@@ -957,7 +968,6 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   @tests
   sum is 5
   total is 7 <<< 3 4
-  @end
   ```
 - `@variantlabel` — This paper's variant and seed, as "Variant 12 · seed 14845" (the seed alone for a student's online paper; nothing in the editor's unseeded preview). Put it in a header to print it on every page. @var(seed) and @var(variant) give the numbers alone.
   e.g. `@variantlabel`
@@ -974,6 +984,8 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   start -> q1 on a
   @end
   ```
+- `@button` — A button bound to a variable that counts its presses, so a block that reads it runs again on each press.
+  e.g. `@button(go, label=Run it)`
 - `@cad` (block, closed by `@end`) — Parametric 3-D CAD — OpenSCAD-style CSG, orbit viewport, STEP/STL export. kernel=occ gives real BREP fillets and chamfers.
   args: `output` (where the result goes beside the code: below / right / above / left (the layout button on the toolbar sets it)); `submit` (server = the student can submit this exercise; the submission is kept and graded); `expect` (measurements the solid must have, e.g. "volume=8000, w=20" (volume/area/triangles/w/d/h/cx/cy/cz/watertight)); `tolerance` (how far a measurement may be off); `pts` (points this exercise is worth); `theme=dark|studio|showcase` (dark / studio / showcase); `height` (viewport height); `color` (solid colour (#rrggbb)); `kernel` (occ = OpenCASCADE BREP (real fillet/chamfer/STEP)); `axes` (show X/Y/Z axes + grid (default on; =false hides)); `light=studio|soft|technical|dramatic|sun` (lighting rig: studio / soft / technical / dramatic / sun); `noedit` (hide the source editor (flag)); `w` (cell width); `x` (left edge — absolute placement); `y` (top edge — absolute placement); `z` (back/front); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it))
   ```
@@ -984,6 +996,8 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
 - `@calc` — An on-screen calculator — basic, scientific, graphing, or RPN. `for=N` fills question N.
   args: `theme` (light / dark — the calculator's own colours; default follows the document); `mode=basic|scientific|graphing|hp48|rpn` (scientific/graphing/rpn); `for` (which question(s) it fills — by id (for=prob6 prob7), the Nth fill-in (for=2), or active · also bind=); `w` (calculator width); `h` (calculator height); `float=left|right` (wrap text on the left or right)
   e.g. `@calc(scientific)`
+- `@check` — A checkbox bound to a variable that is true or false; Octo blocks that read it run again.
+  e.g. `@check(showfit)`
 - `@chem` (block, closed by `@end`) — Chemistry: draw a molecule from SMILES, or balance an equation.
   args: `time` (live class: how long it stays open once the teacher opens it); `expect` (the balanced equation, e.g. "2H2 + O2 -> 2H2O" (arrow spelling and spacing do not matter)); `submit` (server = submittable exercise); `theme=dark|studio|showcase` (dark / studio / showcase)
   ```
@@ -991,6 +1005,8 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   CCO
   @end
   ```
+- `@datepick` — A date picker bound to a variable: the chosen date as text, 2026-12-01, held to min= and max=. (@date is the document's own date line.)
+  e.g. `@datepick(d, value=2026-12-01, min=2026-09-01, max=2026-12-31)`
 - `@draw` (block, closed by `@end`) — The vector drawing studio — shapes, text, arrows, paths, circuit parts and wires; edits write back as a line DSL, and a drawing can be an exercise the server marks (expect= pairs and a drawn @solution key). Tools: Select, Direct selection (drag a path's anchors and handles; double-click an anchor for smooth or corner; Alt-click a segment adds a node; Delete removes one), Pen (click for a corner, drag for a smooth curve, Alt breaks the handles, click the first anchor to close), Shape builder (drag across the selection's regions to merge them, Alt-drag to delete), and the shape tools. Pathfinder unites, subtracts, intersects or excludes the selected shapes into one path; `fill linear(#a,#b,angle)` and `fill radial(#a,#b)` are gradient fills; a path is `path p1 d "M 0 0 C …"` and any shape takes `stroke #c`, `sw 2`, `dash 4,2`, `rule evenodd`, `cap round|square|butt` and `join round|bevel|miter`, and `matrix a,b,c,d,e,f` for a stroke drawn under a skew; `envelope TL TR BR BL` bends any shape into four corners and `mesh … grid CxR colors …` is a gradient mesh with movable nodes; `blend b1 from r1 to e1 steps 5` draws the shapes between two and follows them as they move; `artboard Name at x,y size w,h` names a region that Export artboards writes as its own SVG. Export writes SVG, PNG and DXF. Open DXF/DWG brings in a CAD drawing with its layers, arcs, ellipses, splines, polylines, text and blocks — a DWG of R2000, R2004, R2007, R2010, R2013 or R2018 through our own reader; Open SVG an Illustrator, Inkscape or Figma drawing; Open PDF/AI/EPS reads a PDF page, an Illustrator file or an EPS by our own readers, every shape a path and every run of text a text element. What a file has that is not drawn (hatches in a DWG, 3D solids) is counted and said. A question can ask `blends=` and `artboards=` too.
   args: `expect` (what to check, as named pairs — parts=battery,switch,lamp · count(resistor)=2 · connected=b1-s1 · series=b1,s1,l1 · polarity=b1:+→s1 · labelled=Vin · shape=triangle · within(l1)=80,40,10 · match=solution · curve=solution; each pair is one check, the score is the fraction right); `tolerance` (how far a position may be off, in drawing units (default 8)); `pts` (points this exercise is worth); `height` (drawing height in px (the page's height)); `width` (drawing width in px (the page's width)); `grid` (snap pitch in px, or off); `caption` (a caption under the printed figure); `src` (a picture to draw over (circle the fault) — stretched to width × height, on screen and in the PDF, so give those its proportions); `theme=dark|studio|showcase` (dark / studio / showcase); `noedit` (show the drawing, no tools (flag)); `time` (live class: how long it stays open once the teacher opens it)
   ```
@@ -999,8 +1015,10 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   text t1 at 50,60 "A box"
   @end
   ```
+- `@dropdown` — A dropdown bound to a variable that holds the chosen word; Octo blocks that read it run again.
+  e.g. `@dropdown(method, [euler, rk4], value=rk4)`
 - `@eecad` (block, closed by `@end`) — Electrical CAD, one namespace: @EECad(type, …). sourdough is the breadboard workbench — a real breadboard, an Arduino and real components, wired by hand and SIMULATED, its @sketch compiled and run; schematic is the KiCad-class schematic — symbols, wires, ERC, ngspice; pcb is the board studio, or with file= a board to view (.brd, .kicad_pcb, .bpcb). Every type can be an exercise the server marks against expect= and a @solution key. @lab(EECad=type, …) is the same block.
-  args: `type` (the first argument, and required — sourdough (the breadboard workbench) · schematic · pcb); `stage` (sourdough: theme: the stage takes the theme's colours (by default it keeps its real look)  ·  pcb: theme: the stage takes the theme's colours (by default it keeps its real look)); `expect` (sourdough: what to check, as named pairs — nets=solution · parts=led,resistor · count(resistor)=1 · V(bb1.e12)>4.5 · current(d1)<25mA · blink(d1)=1Hz±10% · led(d1)=on · serial~=/ready/i · burnt=none · net(bb1.a5)=bb1.a1,bb1.j20 (all joined to it) · apart(bb1.e5)=bb1.f5 (none joined); each pair is one check, the score is the fraction right  ·  schematic: checks as named pairs: node voltages from .op ("V(OUT)=3.33" — label the net and grade THAT), and the circuit's STRUCTURE — parts=vsource,resistor · count(resistor)=2 · nets=solution (the wiring equals the body's @solution key up to names and placement, values within tolerance) · erc=clean · missing=0 · extra=0; each pair is one check  ·  pcb: checks as named pairs over the student's board: drc=clean · unrouted=0 · connected=solution (the same pads joined as in the body's @solution key, whatever the route) · parts=R1,R2,J1 · count(R0805)=2 · missing=0 · extra=0 · tracks= · vias= · layers=; each pair is one check); `pts` (sourdough: points this exercise is worth  ·  schematic: points this exercise is worth  ·  pcb: points this exercise is worth); `run` (sourdough: how long to simulate before reading, in milliseconds (grading)); `seed` (sourdough: seeds every noise source, so a graded run reproduces exactly); `speed` (sourdough: simulated seconds per real second (1 = real time)); `sim` (sourdough: on = start simulating straight away · auto · off); `board` (sourdough: the microcontroller: uno · nano · mega (2560) · attiny85); `parts` (sourdough: restrict the component panel to these components — `@EECad(sourdough, led, resistor, battery)` also works. A name the parts table does not have is a lint warning that says so, because the panel cannot); `tolerance` (sourdough: how far a measured value may be off, as a fraction (default 0.05)  ·  schematic: how far a voltage may be off); `code` (sourdough: which code panel a student gets — blocks · both (blocks beside the text) · text · none); `labels` (sourdough: yes = show part names like D1 on the canvas (off by default)  ·  pcb: false = no reference designators on a .brd board); `pinlabels` (sourdough: no = hide a board's own pin lettering); `grid` (sourdough: no = a plain drawing surface, without the dot grid); `bg` (sourdough: the drawing surface's colour (white by default) — any CSS colour); `views` (sourdough: which views of the circuit the block offers, as a list: breadboard · schematic · pcb (all three by default; both = breadboard and schematic) — views=schematic makes a schematic exercise of it); `noedit` (sourdough: show the circuit, no tools (flag)  ·  schematic: hide the source editor (flag)  ·  pcb: hide the source editor (flag)); `hex` (sourdough: a compiled sketch, when a publication carried one); `time` (sourdough: live class: how long it stays open once the teacher opens it  ·  schematic: live class: how long it stays open once the teacher opens it  ·  pcb: live class: how long it stays open once the teacher opens it); `output` (schematic: where the result goes beside the code: below / right / above / left (the layout button on the toolbar sets it)  ·  pcb: where the result goes beside the code: below / right / above / left (the layout button on the toolbar sets it)); `submit` (schematic: server = the student can submit this exercise; the submission is kept and graded); `height` (schematic: the schematic view’s own height (--sch-h) — h= sizes the whole card instead); `probes` (schematic: the nets Simulate plots (OUT,VIN) — the studio's Probe tool writes this when you click a pin or a wire; nothing here = every net); `theme` (schematic: dark / studio / showcase  ·  pcb: dark / studio / showcase); `file` (pcb: a board to show as it is: an EAGLE .brd, a KiCad .kicad_pcb, or a .bpcb block (a head naming a file is the one-line viewer; a head without one opens the board studio and the body is the board DSL)); `ask` (pcb: identify = the student clicks a named part on a .brd board); `target` (pcb: the part to click (with ask=identify)); `ratsnest` (pcb: false = no ratsnest lines on a .brd board)
+  args: `type` (the first argument, and required — sourdough (the breadboard workbench) · schematic · pcb); `stage` (sourdough: theme: the stage takes the theme's colours (by default it keeps its real look)  ·  pcb: theme: the stage takes the theme's colours (by default it keeps its real look)); `expect` (sourdough: what to check, as named pairs — nets=solution · parts=led,resistor · count(resistor)=1 · V(bb1.e12)>4.5 · current(d1)<25mA · blink(d1)=1Hz±10% · led(d1)=on · serial~=/ready/i · burnt=none · net(bb1.a5)=bb1.a1,bb1.j20 (all joined to it) · apart(bb1.e5)=bb1.f5 (none joined); each pair is one check, the score is the fraction right  ·  schematic: checks as named pairs: node voltages from .op ("V(OUT)=3.33" — label the net and grade THAT), and the circuit's STRUCTURE — parts=vsource,resistor · count(resistor)=2 · nets=solution (the wiring equals the body's @solution key up to names and placement, values within tolerance) · erc=clean · missing=0 · extra=0; each pair is one check  ·  pcb: checks as named pairs over the student's board: drc=clean · unrouted=0 · connected=solution (the same pads joined as in the body's @solution key, whatever the route) · parts=R1,R2,J1 · count(R0805)=2 · missing=0 · extra=0 · tracks= · vias= · layers=; each pair is one check); `pts` (sourdough: points this exercise is worth  ·  schematic: points this exercise is worth  ·  pcb: points this exercise is worth); `run` (sourdough: how long to simulate before reading, in milliseconds (grading)); `seed` (sourdough: seeds every noise source, so a graded run reproduces exactly); `speed` (sourdough: simulated seconds per real second (1 = real time)); `sim` (sourdough: on = start simulating straight away · auto · off); `board` (sourdough: the microcontroller: uno · nano · mega (2560) · attiny85); `parts` (sourdough: restrict the component panel to these components — `@EECad(sourdough, led, resistor, battery)` also works. A name the parts table does not have is a lint warning that says so, because the panel cannot); `tolerance` (sourdough: how far a measured value may be off, as a fraction (default 0.05)  ·  schematic: how far a voltage may be off); `code` (sourdough: which code panel a student gets — blocks · both (blocks beside the text) · text · none); `labels` (sourdough: yes = show part names like D1 on the canvas (off by default)  ·  pcb: false = no reference designators on a .brd board); `pinlabels` (sourdough: no = hide a board's own pin lettering); `grid` (sourdough: no = a plain drawing surface, without the dot grid); `bg` (sourdough: the drawing surface's colour (white by default) — any CSS colour); `snap` (sourdough: no = parts stay where they are dropped and bends where they are put (on by default: parts seat in the nearest holes, bends on the grid)); `views` (sourdough: which views of the circuit the block offers, as a list: breadboard · schematic · pcb (all three by default; both = breadboard and schematic) — views=schematic makes a schematic exercise of it); `noedit` (sourdough: show the circuit, no tools (flag)  ·  schematic: hide the source editor (flag)  ·  pcb: hide the source editor (flag)); `hex` (sourdough: a compiled sketch, when a publication carried one); `time` (sourdough: live class: how long it stays open once the teacher opens it  ·  schematic: live class: how long it stays open once the teacher opens it  ·  pcb: live class: how long it stays open once the teacher opens it); `output` (schematic: where the result goes beside the code: below / right / above / left (the layout button on the toolbar sets it)  ·  pcb: where the result goes beside the code: below / right / above / left (the layout button on the toolbar sets it)); `submit` (schematic: server = the student can submit this exercise; the submission is kept and graded); `height` (schematic: the schematic view’s own height (--sch-h) — h= sizes the whole card instead); `probes` (schematic: the nets Simulate plots (OUT,VIN) — the studio's Probe tool writes this when you click a pin or a wire; nothing here = every net); `theme` (schematic: dark / studio / showcase  ·  pcb: dark / studio / showcase); `file` (pcb: a board to show as it is: an EAGLE .brd, a KiCad .kicad_pcb, or a .bpcb block (a head naming a file is the one-line viewer; a head without one opens the board studio and the body is the board DSL)); `ask` (pcb: identify = the student clicks a named part on a .brd board); `target` (pcb: the part to click (with ask=identify)); `ratsnest` (pcb: false = no ratsnest lines on a .brd board)
   ```
   @EECad(sourdough, id=bench)
   uno u1 at 40,120
@@ -1015,6 +1033,8 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   @end
   @end
   ```
+- `@file` — A file picker bound to a variable that is the chosen file's name; the file reaches the Octo blocks that read it and stays on the device.
+  e.g. `@file(data, accept=.csv)`
 - `@flashcards` (block, closed by `@end`) — A spaced-repetition deck (front :: back) with SM-2 scheduling; progress is saved locally.
   args: `time` (live class: how long it stays open once the teacher opens it); `theme=dark|studio|showcase` (dark / studio / showcase); `deck` (alias of id)
   ```
@@ -1022,6 +1042,8 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   ohm :: V = I R
   @end
   ```
+- `@form` — Hold the named controls until Apply: they send nothing while they move, and Apply sends them all at once.
+  e.g. `@form(k, n, apply=Apply)`
 - `@gpu` — A WebGPU field visualization driven by a maths expression.
   args: `field` (math expr); `scale` (resolution scale); `height` (canvas height); `colors` (colour ramp); `interval` (animation step (ms))
   e.g. `@gpu(field=sin(x*4)+cos(y*4))`
@@ -1041,6 +1063,8 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   Y = A & B | ~C
   @end
   ```
+- `@matrix` — A grid of numbers bound to a variable that is the matrix; Octo blocks that read it run again.
+  e.g. `@matrix(A, 2, 2, value=[1 2; 3 4])`
 - `@mesh` (block, closed by `@end`) — A Blender-style mesh editor: primitives, edit mode, G/R/S/E, modifiers, glTF/OBJ/STL export.
   args: `time` (live class: how long it stays open once the teacher opens it); `expect` (counts the finished mesh must have, e.g. "verts=8, faces=6" (verts/faces/tris)); `submit` (server = submittable exercise); `pts` (points it is worth); `theme=dark|studio|showcase` (dark / studio / showcase); `height` (viewport height); `h` (height)
   e.g. `@mesh … @end`
@@ -1051,8 +1075,10 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   c4 d4 e4
   @end
   ```
+- `@number` — A number box bound to a variable, held to its min and max; Octo blocks that read it run again.
+  e.g. `@number(n, 1, 20, value=5)`
 - `@octo` (block, closed by `@end`) — Octo: compute + plot, Octave-compatible, run in the browser by our own engine. Matrices, ranges, plots, animation; a graded exercise with expect= or a @solution. Older spellings (@octave, @octavius) still work, so no document breaks. Aliases: `@octave` `@octavius`.
-  args: `stage` (theme: the stage takes the theme's colours (by default it keeps its real look)); `output` (where the result goes beside the code: below / right / above / left (the layout button on the toolbar sets it)); `expect` (the printed output (or the value side of `ans = 5`) that marks it — the server re-runs the program, seeded and time-boxed); `tolerance` (how far a printed number may be off); `pts` (points this exercise is worth); `time` (live class: how long it stays open); `theme=dark|studio|showcase` (dark / studio / showcase); `height` (code-area height); `w` (cell width); `h` (height); `x` (left edge — absolute placement); `y` (top edge — absolute placement); `z` (back/front); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it)); `noedit` (hide the code pane, keep the toolbar (flag; nosrc means the same)); `limit` (the time limit for one run, in seconds (default the reader's own, 5): limit=30 — above the reader's limit it waits for Run); `nolim` (no time limit at all, for work you know takes a while (flag; waits for Run)); `run` (when it runs: auto (as the page opens), visible (when scrolled into view), click (when Run is pressed))
+  args: `r` (the block is R: run by Octo's R front end, printed as R prints (@octo(r))); `sas` (the block is SAS: the DATA step and PROC PRINT, SORT, MEANS, FREQ, CORR, TTEST, ANOVA, REG on Octo's statistics (@octo(sas))); `stage` (theme: the stage takes the theme's colours (by default it keeps its real look)); `delay` (milliseconds each drawnow frame of an animation is held (delay=250, or delay=0.5s); pause(s) keeps its own); `output` (where the result goes beside the code: below / right / above / left (the layout button on the toolbar sets it)); `expect` (the printed output (or the value side of `ans = 5`) that marks it — the server re-runs the program, seeded and time-boxed); `tolerance` (how far a printed number may be off); `pts` (points this exercise is worth); `time` (live class: how long it stays open); `theme=dark|studio|showcase` (dark / studio / showcase); `height` (code-area height); `w` (cell width); `h` (height); `x` (left edge — absolute placement); `y` (top edge — absolute placement); `z` (back/front); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it)); `noedit` (hide the code pane, keep the toolbar (flag; nosrc means the same)); `limit` (the time limit for one run, in seconds (default the reader's own, 5): limit=30 — above the reader's limit it waits for Run); `nolim` (no time limit at all, for work you know takes a while (flag; waits for Run)); `run` (when it runs: auto (as the page opens), visible (when scrolled into view), click (when Run is pressed))
   ```
   @octo
   x = 0:0.1:6.3;
@@ -1070,6 +1096,10 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   c1 = MEASURE(q1)
   @end
   ```
+- `@radio` — A choice drawn as buttons, bound to a variable that holds the chosen word; Octo blocks that read it run again.
+  e.g. `@radio(method, [euler, rk4])`
+- `@range` — Two ends on one scale, bound to a variable that is [low high]; Octo blocks that read it run again.
+  e.g. `@range(band, 0, 10, value=[2, 5])`
 - `@settings` — A document's settings for one module, read by its blocks after the line. For Octo: run=auto (at once), visible (when scrolled into view) or click (when Run is pressed) — a document with more than five Octo blocks runs each when it comes into view; maxrun= the seconds a block may run (60 at most, never unlimited); preload=no to fetch the engine only on the first run. A block or a document asking for longer than the reader's own limit (Preferences, 5 s) waits until they press Run. The server grader keeps its own budget.
   args: `module` (which module these settings are for: octo); `run` (when its blocks run: auto, visible (when scrolled into view), click); `maxrun` (seconds a block may run, 60 at most; above the reader's own limit they press Run); `preload` (yes (fetch the engine as the page opens) or no (on the first run))
   e.g. `@settings(module=octo, run=visible, maxrun=30)`
@@ -1088,10 +1118,11 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   @sketch
   void setup() { pinMode(13, OUTPUT); }
   void loop() { digitalWrite(13, HIGH); delay(500); digitalWrite(13, LOW); delay(500); }
-  @end
   ```
+- `@slider` — A slider bound to a variable: Octo blocks that read the name run again as it moves, and @var shows its value.
+  e.g. `@slider(k, 1, 10, value=3)`
 - `@spreadsheet` (block, closed by `@end`) — A real sheet: ~60 functions (SUM, IF, VLOOKUP, COUNTIF, dates, text, & concat), $-anchored refs that translate on copy/fill, selection + keyboard + undo, TSV/CSV clipboard and import/export, insert/delete with formula rewriting, sort, a fill handle, an @styles sub-block (bold/fill/color/align/format, border=thin|medium|thick with bordercolor= and edges=tblr for some edges only (edges=b underlines a header row; a fill without color= gets text that reads on it), cross-sheet refs (=MAX(Readings!B2:B9)), merge for a merged range, when= conditional rules), freeze=r:c panes, widths= column widths, and a PDF that prints the computed grid with its merges and borders. File › Export › Excel workbook writes every @spreadsheet in the document as one .xlsx (one sheet each, its @graph(source=sheet:NAME) charts as Excel charts), and Import reads a workbook back the same way. Name it and a chart reads it LIVE: @graph(source=sheet:NAME). source=data.bct opens a read-only big-data view.
-  args: `time` (live class: how long it stays open once the teacher opens it); `name` (the sheet's name — @graph(source=sheet:NAME) charts it live; sheet:NAME!A1:B20 charts a range); `freeze` (rows:cols pinned while scrolling, e.g. freeze=1:1); `widths` (column widths in px, space-separated); `source` (a .bct column table opens as a read-only million-row data view); `submit` (server = the student can submit this exercise; the submission is kept and graded); `theme=dark|studio|showcase` (dark / studio / showcase); `readonly` (non-editable grid (flag)); `expect` (cells that must hold given values, e.g. "B2=42, C3=7" — each is a check, the score is the fraction right); `tolerance` (how far a numeric cell may be off); `pts` (points this exercise is worth)
+  args: `types` (what each column holds, e.g. "Status:status Due:date Owner:person Pts:number Done:check Kind:select(a b c)"; types are text number date select status check person url, and a @view reads columns by them); `time` (live class: how long it stays open once the teacher opens it); `name` (the sheet's name — @graph(source=sheet:NAME) charts it live; sheet:NAME!A1:B20 charts a range); `freeze` (rows:cols pinned while scrolling, e.g. freeze=1:1); `widths` (column widths in px, space-separated); `source` (a .bct column table opens as a read-only million-row data view); `submit` (server = the student can submit this exercise; the submission is kept and graded); `theme=dark|studio|showcase` (dark / studio / showcase); `readonly` (non-editable grid (flag)); `expect` (cells that must hold given values, e.g. "B2=42, C3=7" — each is a check, the score is the fraction right); `tolerance` (how far a numeric cell may be off); `pts` (points this exercise is worth)
   e.g. `@spreadsheet(name=grades, freeze=1:1) … @end`
 - `@studio` (block, closed by `@end`) — A studio widget — the same block as @lab, which the parser dispatches to the same handler. Use whichever name reads better; the arguments are identical.
   ```
@@ -1099,6 +1130,10 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   …
   @end
   ```
+- `@text` — A text box bound to a variable that holds the words typed; Octo blocks that read it run again.
+  e.g. `@text(who, value="Ada")`
+- `@timer` — A clock bound to a variable that counts up every interval while it plays, so the blocks that read it animate.
+  e.g. `@timer(t, interval=0.5, max=20)`
 - `@vdebug` — The debugger in the document — the short spelling of @visual_debug, dispatched to the same place by the parser. Everything written about @visual_debug applies unchanged.
   e.g. `@vdebug(cpp, id=sort, profile=flamegraph)`
 - `@visual_debug` — The debugger, in the document. Point it at a @code block (id=) or a file (src=) and it mounts the real debugger under it — a waveform for Verilog/SystemVerilog, a timeline/flamegraph/roofline for C, C++, CUDA and Rust. SystemVerilog needs no build command: the $dumpfile block is added for you, because there is one way to compile a testbench. C++ and CUDA DO get a build line, because -O0 and -O3 are different programs. Profiles are taken on your own machine, never on the server.
@@ -1127,7 +1162,7 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   args: `type=flyover|terrain|map|street` (flyover / terrain / map / street — the first word does this too); `name` (a name for the place (used for the asset file)); `url` (paste a Google Maps URL — the bbox fills itself in); `west` (bounding box — west longitude); `south` (bounding box — south latitude); `east` (bounding box — east longitude); `north` (bounding box — north latitude); `exag` (vertical exaggeration of the terrain); `z` (zoom level)
   e.g. `@geo(type=terrain)`
 - `@graph` (block, closed by `@end`) — A data-driven chart. Every type below is a complete example you can paste into a document: it carries its own data and will draw as it stands. `ask=fit`/`ask=readvalue` make a chart into a graded question.
-  args: `type=bar|stacked_bar|waterfall|funnel|pie|donut|line|area|step|candlestick|timeline|histogram|…` (chart type); `pts` (points a GRADED chart (ask=fit / ask=readvalue) is worth — note points= is the inline data shorthand, not a mark); `src` (data file (.csv/.json/.bct/.obj…) — source=/file= still work); `x` (x column / range lo:hi — a;b list pairs each x with its own y series); `y` (y column / range lo:hi); `z` (z=f(x,y) expression); `r` (intermediate expr (e.g. sqrt(x^2+y^2))); `view=heatmap|contour|surface|heatmap+contour|front` (heatmap/contour/surface); `size` (bubble-size column); `color=roygbv|rainbow|jet|turbo|viridis|plasma|inferno|magma|coolwarm|greys` (category column / colour); `time` (time column (animation)); `trails` (bubble chart: each bubble's last N steps drawn as a fading trail); `glow` (bubble chart: on = lit bubbles for a dark slide); `timeformat` (bubble chart: clock = a time in hours shows as 10:15); `board` (bubble chart: N = a live leaderboard of the N highest and N lowest beside the plot); `unit` (bubble chart: a suffix for y values, e.g. unit=%); `label` (label column); `labels` (bubble chart: all / N (the N largest) = names drawn on the bubbles; map: labels=off); `value` (value column — on type=terrain, readings (lon,lat,value in @data) draped over the relief); `region` (region column (choropleth)); `lon` (longitude column); `lat` (latitude column); `geo=world|us-states` (world / us-states); `projection=Natural|Mercator|EqualEarth|Equirectangular|Orthographic|AzimuthalEqualArea` (map projection); `basemap=dark|light|blueprint` (dark/light/blueprint/night); `detail` (map: high = the sharp Natural Earth 1:10m coastlines and borders (a bigger download, only for this map)); `layer=graduated|heatmap|cluster|bin|hotspot|track` (graduated/heatmap/cluster); `classes` (class-breaks N); `classify=quantile|equal` (quantile/equal); `colormap=viridis|plasma|inferno|magma|blues|greens|reds|oranges|greys|spectral|coolwarm|bwr|…` (colour scale (viridis/coolwarm/tab10…)); `colors=#0072b2;#e69f00;#009e73|#4e79a7;#f28e2b;#e15759|#1f77b4;#ff7f0e;#2ca02c|#cc0033;#5f6a72|steelblue;darkorange` (your own colours, in order: #0072b2;#e69f00); `trend=linear|poly:2|poly:3|exp|power|log|none` (trendline / fit); `showR2` (R² beside the trendline equation — shown by default; showR2=no hides it); `model=linear|poly:2|poly:3|exp|power|log` (fit model); `stat=corr` (corr — show a correlation matrix); `reduce=pca` (pca — project onto principal components); `cluster=kmeans:3|kmeans:4|kmeans:5` (kmeans:K — colour points by cluster); `normalize=percent|max|zscore` (percent/max/zscore); `agg=sum|mean|count|min|max` (sum/mean/count…); `shade=smooth|flat|wire` (smooth/flat/wire); `markers=circle|square|diamond|triangle|point|none` (marker shape (older spelling of marker=)); `ask=fit|readvalue|plot` (fit/readvalue); `center` (map centre "lon,lat"); `zoom` (initial map zoom level); `exag` (terrain exaggeration); `spin` (3-D mesh/model: on = a slow full turn, sway = a gentle turn about the front (a logo), until touched); `weather` (terrain: a .bct/.csv of readings over time (time in epoch hours, lon, lat, temp, precip, wind, winddir) — temperature, rain and wind layers with a time slider); `frame` (none — no card border or background (a globe also hides its projection bar), so the drawing floats on the slide); `sky` (terrain: the colour behind it — #hex, or none so the slide shows through); `res` (function plot: grid samples per axis (96 by default)); `title` (chart title); `xlabel` (x axis label); `ylabel` (y axis label); `width` (the width the chart is DRAWN at, in px, and the widest it is shown — a narrower card or page column shrinks the whole drawing to fit, like a picture; w= sizes the card); `height` (chart drawing height in px — w=/h= size the whole card, height= sizes the plot); `fontsize=large|huge|small|18|1.4` (size of ALL the chart text — a word (small/large/huge), a px size (18), or a multiple (1.4)); `ticksize` (tick-number size — a word, px, or a multiple); `labelsize` (axis-title (xlabel/ylabel) size — a word, px, or a multiple); `titlesize` (chart-title size — a word, px, or a multiple); `legendsize` (legend size as a multiple (1.4); legend=large/small is the word form); `marker=circle|square|diamond|triangle|point|none` (marker shape for every point: circle/square/diamond/triangle/point/none); `markersize=4|8|12|large` (marker radius in px (4 by default) — or a word/multiple; size= still spreads bubbles above it); `grid=on|off|x|y` (grid lines: on / off / x / y); `fncolor` (colour of the curve a student types into an ask=fit question); `ymin` (y axis starts here — set the scale yourself); `ymax` (y axis ends here); `xmin` (x axis starts here); `xmax` (x axis ends here); `log` (log scale: x / y / both); `bins` (histogram bin count); `legend=on|off|bottom|left|right|large|small|large bottom` (on / off / bottom — a pie shows a legend on its own when the slice names will not fit); `values` (pie/donut: print the number beside each slice — on / percent / both); `stack` (a bar chart with several series: stack them instead of grouping them (the same as type=stacked_bar)); `from` (slopegraph: the earlier column; network: the source column); `to` (slopegraph: the later column; network: the target column); `mark` (network: name these nodes on the picture (id or label; fd.nv;med.bl)); `dict` (network: draw the equation dictionaries themselves — one hub per dictionary, links where one idea crosses disciplines); `cats` (network with dict: only these dictionaries (fd;ee;med)); `target` (bullet chart: the target column); `yerr` (error bars: the ± column — one per y series (y=a;b, yerr=ea;eb); type=error_bar draws them as points); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it))
+  args: `type=bar|stacked_bar|waterfall|funnel|pie|donut|line|area|step|candlestick|timeline|histogram|…` (chart type); `sel` (sel=picked: a drag chooses rows; a reactive notebook reads picked (rows) and picked_i (row numbers)); `pts` (points a GRADED chart (ask=fit / ask=readvalue) is worth — note points= is the inline data shorthand, not a mark); `src` (data file (.csv/.json/.bct/.obj…) — source=/file= still work); `x` (x column / range lo:hi — a;b list pairs each x with its own y series); `y` (y column / range lo:hi); `z` (z=f(x,y) expression); `r` (intermediate expr (e.g. sqrt(x^2+y^2))); `view=heatmap|contour|surface|heatmap+contour|front` (heatmap/contour/surface); `size` (bubble-size column); `color=roygbv|rainbow|jet|turbo|viridis|plasma|inferno|magma|coolwarm|greys` (category column / colour); `time` (time column (animation)); `trails` (bubble chart: each bubble's last N steps drawn as a fading trail); `glow` (bubble chart: on = lit bubbles for a dark slide); `timeformat` (bubble chart: clock = a time in hours shows as 10:15); `board` (bubble chart: N = a live leaderboard of the N highest and N lowest beside the plot); `unit` (bubble chart: a suffix for y values, e.g. unit=%); `label` (label column); `labels` (bubble chart: all / N (the N largest) = names drawn on the bubbles; map: labels=off); `value` (value column — on type=terrain, readings (lon,lat,value in @data) draped over the relief); `region` (region column (choropleth)); `lon` (longitude column); `lat` (latitude column); `geo=world|us-states` (world / us-states); `projection=Natural|Mercator|EqualEarth|Equirectangular|Orthographic|AzimuthalEqualArea` (map projection); `basemap=dark|light|blueprint` (dark/light/blueprint/night); `detail` (map: high = the sharp Natural Earth 1:10m coastlines and borders (a bigger download, only for this map)); `layer=graduated|heatmap|cluster|bin|hotspot|track` (graduated/heatmap/cluster); `classes` (class-breaks N); `classify=quantile|equal` (quantile/equal); `colormap=viridis|plasma|inferno|magma|blues|greens|reds|oranges|greys|spectral|coolwarm|bwr|…` (colour scale (viridis/coolwarm/tab10…)); `colors=#0072b2;#e69f00;#009e73|#4e79a7;#f28e2b;#e15759|#1f77b4;#ff7f0e;#2ca02c|#cc0033;#5f6a72|steelblue;darkorange` (your own colours, in order: #0072b2;#e69f00); `trend=linear|poly:2|poly:3|exp|power|log|none` (trendline / fit); `showR2` (R² beside the trendline equation — shown by default; showR2=no hides it); `model=linear|poly:2|poly:3|exp|power|log` (fit model); `stat=corr` (corr — show a correlation matrix); `reduce=pca` (pca — project onto principal components); `cluster=kmeans:3|kmeans:4|kmeans:5` (kmeans:K — colour points by cluster); `normalize=percent|max|zscore` (percent/max/zscore); `agg=sum|mean|count|min|max` (sum/mean/count…); `shade=smooth|flat|wire` (smooth/flat/wire); `markers=circle|square|diamond|triangle|point|none` (marker shape (older spelling of marker=)); `ask=fit|readvalue|plot` (fit/readvalue); `center` (map centre "lon,lat"); `zoom` (initial map zoom level); `exag` (terrain exaggeration); `spin` (3-D mesh/model: on = a slow full turn, sway = a gentle turn about the front (a logo), until touched); `weather` (terrain: a .bct/.csv of readings over time (time in epoch hours, lon, lat, temp, precip, wind, winddir) — temperature, rain and wind layers with a time slider); `frame` (none — no card border or background (a globe also hides its projection bar), so the drawing floats on the slide); `sky` (terrain: the colour behind it — #hex, or none so the slide shows through); `res` (function plot: grid samples per axis (96 by default)); `title` (chart title); `xlabel` (x axis label); `ylabel` (y axis label); `width` (the width the chart is DRAWN at, in px, and the widest it is shown — a narrower card or page column shrinks the whole drawing to fit, like a picture; w= sizes the card); `height` (chart drawing height in px — w=/h= size the whole card, height= sizes the plot); `fontsize=large|huge|small|18|1.4` (size of ALL the chart text — a word (small/large/huge), a px size (18), or a multiple (1.4)); `ticksize` (tick-number size — a word, px, or a multiple); `labelsize` (axis-title (xlabel/ylabel) size — a word, px, or a multiple); `titlesize` (chart-title size — a word, px, or a multiple); `legendsize` (legend size as a multiple (1.4); legend=large/small is the word form); `marker=circle|square|diamond|triangle|point|none` (marker shape for every point: circle/square/diamond/triangle/point/none); `markersize=4|8|12|large` (marker radius in px (4 by default) — or a word/multiple; size= still spreads bubbles above it); `grid=on|off|x|y` (grid lines: on / off / x / y); `fncolor` (colour of the curve a student types into an ask=fit question); `ymin` (y axis starts here — set the scale yourself); `ymax` (y axis ends here); `xmin` (x axis starts here); `xmax` (x axis ends here); `log` (log scale: x / y / both); `bins` (histogram bin count); `legend=on|off|bottom|left|right|large|small|large bottom` (on / off / bottom — a pie shows a legend on its own when the slice names will not fit); `values` (pie/donut: print the number beside each slice — on / percent / both); `stack` (a bar chart with several series: stack them instead of grouping them (the same as type=stacked_bar)); `from` (slopegraph: the earlier column; network: the source column); `to` (slopegraph: the later column; network: the target column); `mark` (network: name these nodes on the picture (id or label; fd.nv;med.bl)); `dict` (network: draw the equation dictionaries themselves — one hub per dictionary, links where one idea crosses disciplines); `cats` (network with dict: only these dictionaries (fd;ee;med)); `target` (bullet chart: the target column); `yerr` (error bars: the ± column — one per y series (y=a;b, yerr=ea;eb); type=error_bar draws them as points); `benchmark` (name that receives this widget's run time in ms (shown in its toolbar; @benchmark blocks and getBenchmark read it))
   ```
   Bar — One number per category. The default when you have labels and values.
   @graph(type=bar, x=field, y=Bachelor, title="Bachelor's degrees awarded")
@@ -1139,6 +1174,9 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
   Physics,9600,2100,1900
   @end
   ```
+- `@view` — A named @spreadsheet shown as a database: @view(tasks, board, by=Status) is a board with a column per status, and the same rows can be a table, list, gallery, calendar (date=Due) or timeline (start=, end=). The sheet says what its columns hold with types="Status:status Due:date Owner:person Pts:number Done:check" (text number date select status check person url). filter="Status != Done and Pts > 2", sort="-Due Title" and show="Due Owner" shape one view without touching the sheet. In the page, drag a card to another board column, a calendar item to another day, or a timeline bar (or its edge) to other dates, and exactly that one cell of the sheet's text changes. Each view prints as a still: columns of cards, month grids, bars on a date grid.
+  args: `by` (the column a board groups by (a select, status or person column); a gallery may group the same way); `date` (calendar: the date column an item sits on); `start` (timeline: the date column a bar starts on); `end` (timeline: the date column a bar ends on (none = a one-day bar)); `filter` (rows to show, e.g. "Status != Done and (Owner = levi or Points > 3)" (= != > >= < <= ~ contains, and, or, brackets)); `sort` (e.g. "-Due Title": keys in order, a minus for descending; a select sorts in its options' order); `show` (the columns each card or row shows after its title, space separated); `title` (the column used as each item's title (the first by default)); `month` (calendar: show this month, yyyy-mm (default: every month the dates fall in))
+  e.g. `@view(tasks, board, by=Status)`
 
 ## Slides
 
@@ -1413,12 +1451,14 @@ Styleable directives (`@box` `@cad` `@eqn` `@eqnnum` `@figure` `@graph` `@headin
 - `@q(fr:pattern)` — regex answer
 - `@q(fsi:Paris France)` — ignores whitespace — 'ParisFrance' also matches
 - `@q(hmc, *a, b, c)` — alias of mch — multiple choice, options across the line
+- `@q(kmap, from="A'B'D + A'BD + ABC' + AB'C'")` — a K-map of 2, 3 or 4 variables worked out from the function: Gray-code heads, a 0 or 1 graded in every cell; dc="3 7" marks don't-cares (printed X); split=60/40 gives the circled groups a share of the points (cells/groups), graded from the scan
 - `@q(likert5)` — 5-point Likert scale
 - `@q(m:3,3: =A,=B,=AND, =0,=0,_0, =1,=1,_1)` — truth table: =given labels/inputs, _value = graded blank, bare _ = ungraded
 - `@q(m:rows,cols:_v1,_v2,_v3)` — matrix grid — graded cells are _value (e.g. _0); given/labels are =value; bare _ is ungraded
 - `@q(m:rows,cols)` — matrix grid (ungraded)
 - `@q(mad: *a, *b, c, d)` — select all that apply (multi-select list)
 - `@q(mah: *a, *b, c, d)` — select all that apply (checkboxes, horizontal)
+- `@q(mark, 2)` — after a @code listing: on paper the student circles, underlines, strikes or crosses those lines (how=circle to require one kind); on screen they type the line numbers
 - `@q(markdraw, src=circuit.svg)` — freehand marking OVER an image — circle the fault, annotate the diagram
 - `@q(match, a=1, b=2, cols=2)` — cols=N lays the pairs out in N columns instead of one tall stack
 - `@q(match, a=1, b=2, distractor1, distractor2)` — bare entries (no =) are DISTRACTORS: extra wrong choices in the answer bank
@@ -1535,7 +1575,7 @@ Formats (after a value, `@(m:hex32)`):
 - `:strs` — an array literal of quoted strings. Written after a value: @(names:strs).
 - `:text` — a list as "1, 2, 3", for prose. Written after a value: @(xs:text).
 
-A template is a program in one of 16 languages: python, javascript, cpp, c, rust, go, java, ruby, php, bash, lua, r, perl, systemverilog, verilog, assembly. Its setup lines start with the language's own comment (//@, #@, --@).
+A template is a program in one of 17 languages: python, javascript, cpp, c, rust, go, java, processing, ruby, php, bash, lua, r, perl, systemverilog, verilog, assembly. Its setup lines start with the language's own comment (//@, #@, --@).
 
 ## Closers
 

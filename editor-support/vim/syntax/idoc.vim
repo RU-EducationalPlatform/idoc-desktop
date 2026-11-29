@@ -1,6 +1,6 @@
 " Vim syntax file
 " Language: IDoc (.idoc, .style, .course)
-" Generated from the IDoc editor's own catalog: 322 directives, 29 question kinds.
+" Generated from the IDoc editor's own catalog: 338 directives, 30 question kinds.
 " Do not edit by hand.
 
 if exists("b:current_syntax")
@@ -13,20 +13,20 @@ syn case ignore
 syn match idocUnknown "@\h\w*"
 
 " Known directives (one alternation per group keeps the file readable).
-syn match idocDirective "@\%(accessibility\|bibliography\|audioeditor\|audioplayer\|appendices\|centertext\|anonymous\|author_cr\|automaton\|benchmark\|codeblock\|abstract\|appendix\|boxstyle\|algoviz\|authors\|braille\|codebox\|codegen\|assign\|author\|branch\|center\|choice\|align\|audio\|algo\|calc\|cell\|chem\|cite\|code\|ans\|bin\|box\|cad\|cbm\|cd\|ce\|b\)\>"
-syn match idocDirective "@\%(confidence\|definition\|discussion\|corollary\|enumerate\|colbreak\|defmacro\|dragdrop\|codepre\|columns\|connect\|diagram\|discuss\|dropcap\|course\|emerge\|enable\|eqinfo\|codex\|color\|dicom\|eecad\|cols\|data\|date\|deck\|demo\|dict\|draw\|drop\|else\|emph\|enum\|col\|def\|doc\|eqi\|dl\|em\|eq\)\>"
-syn match idocDirective "@\%(exceptionset\|formularand\|flashcards\|factorial\|fixedpage\|feedback\|fillsize\|footnote\|formulaq\|fragment\|frompool\|glossary\|example\|gencode\|grading\|eqnnum\|figure\|footer\|getvar\|grader\|groups\|eqnin\|eqref\|eqsrc\|gloss\|grade\|graph\|eqns\|eval\|exam\|film\|font\|gate\|eqn\|exp\|geo\|gpu\|h1\|h2\|h3\)\>"
-syn match idocDirective "@\%(interlinear\|indexterms\|inlinecode\|incsyntax\|inherits\|initials\|keywords\|heading\|hotspot\|include\|itemize\|jupyter\|justify\|header\|hspace\|jackal\|hfill\|hours\|input\|label\|lemma\|hint\|icon\|item\|lang\|late\|left\|hex\|idx\|img\|inc\|lab\|let\|h4\|h5\|h6\|hl\|if\|it\|i\)\>"
-syn match idocDirective "@\%(observers\|livecode\|makescan\|modelans\|multicol\|nohyphen\|notebook\|octavius\|likert5\|listing\|newline\|newpage\|noprint\|outcome\|margin\|matlab\|module\|newthm\|nocite\|octave\|optset\|logic\|model\|music\|notes\|link\|list\|meet\|mesh\|next\|noai\|note\|octo\|over\|pack\|page\|num\|oct\|nl\|ol\)\>"
-syn match idocDirective "@\%(printglossary\|questionblock\|proposition\|printindex\|references\|pagesetup\|parsons\|problem\|profile\|provide\|quantum\|randsym\|qblock\|remark\|repeat\|reveal\|rotate\|rubric\|param\|photo\|print\|proof\|right\|path\|pick\|pool\|qref\|quiz\|rand\|read\|repl\|rept\|par\|pdf\|pre\|qty\|ref\|row\|qc\|q\)\>"
-syn match idocDirective "@\%(script_generate\|selectquestion\|subsubsection\|spreadsheet\|subsection\|signcheck\|signfield\|scanform\|settings\|shellbox\|signdate\|smartart\|solution\|subtitle\|section\|shuffle\|shader\|sketch\|strong\|studio\|scale\|shape\|since\|slide\|staff\|style\|rule\|sign\|size\|snip\|step\|say\|set\|sim\|sub\|sup\|sc\|si\|ta\|s\)\>"
-syn match idocDirective "@\%(variantlabel\|visual_debug\|visualdebug\|titleslide\|textstyle\|titlepage\|tolerance\|watermark\|verbatim\|teacher\|theorem\|var_noc\|version\|weights\|tabbed\|vdebug\|vspace\|table\|tests\|theme\|timed\|title\|topic\|value\|vfill\|video\|todo\|tool\|unit\|verb\|week\|tab\|toc\|tol\|use\|val\|var\|ul\|up\|u\)\>"
-syn match idocDirective "@\%(widget\|wide\)\>"
+syn match idocDirective "@\%(accessibility\|bibliography\|audioeditor\|audioplayer\|appendices\|centertext\|anonymous\|author_cr\|automaton\|benchmark\|abstract\|appendix\|boxstyle\|algoviz\|authors\|braille\|callout\|assign\|author\|branch\|button\|center\|choice\|align\|audio\|check\|algo\|calc\|cell\|chem\|cite\|code\|ans\|bin\|box\|cad\|cbm\|cd\|ce\|b\)\>"
+syn match idocDirective "@\%(confidence\|definition\|discussion\|codeblock\|corollary\|colbreak\|datepick\|defmacro\|dragdrop\|dropdown\|codebox\|codegen\|codepre\|columns\|connect\|diagram\|discuss\|dropcap\|course\|emerge\|enable\|codex\|color\|dicom\|eecad\|cols\|data\|date\|deck\|demo\|dict\|draw\|drop\|else\|emph\|col\|def\|doc\|dl\|em\)\>"
+syn match idocDirective "@\%(exceptionset\|formularand\|flashcards\|enumerate\|factorial\|fixedpage\|feedback\|fillsize\|footnote\|formulaq\|fragment\|frompool\|glossary\|example\|gencode\|eqinfo\|eqnnum\|figure\|footer\|getvar\|eqnin\|eqref\|eqsrc\|gloss\|grade\|enum\|eqns\|eval\|exam\|file\|film\|font\|form\|gate\|eqi\|eqn\|exp\|geo\|gpu\|eq\)\>"
+syn match idocDirective "@\%(interlinear\|indexterms\|inlinecode\|incsyntax\|inherits\|initials\|keywords\|grading\|heading\|hotspot\|include\|itemize\|jupyter\|justify\|grader\|groups\|header\|hspace\|jackal\|graph\|hfill\|hours\|input\|hint\|icon\|item\|hex\|idx\|img\|inc\|h1\|h2\|h3\|h4\|h5\|h6\|hl\|if\|it\|i\)\>"
+syn match idocDirective "@\%(observers\|livecode\|makescan\|modelans\|multicol\|nohyphen\|notebook\|likert5\|listing\|newline\|newpage\|noprint\|margin\|matlab\|matrix\|module\|newthm\|nocite\|number\|label\|lemma\|logic\|model\|music\|notes\|lang\|late\|left\|link\|list\|meet\|mesh\|next\|noai\|note\|lab\|let\|num\|oct\|nl\)\>"
+syn match idocDirective "@\%(printglossary\|questionblock\|proposition\|printindex\|pagesetup\|octavius\|outcome\|parsons\|problem\|profile\|provide\|quantum\|randsym\|octave\|optset\|qblock\|param\|photo\|print\|proof\|radio\|range\|octo\|over\|pack\|page\|path\|pick\|pool\|qref\|quiz\|rand\|read\|par\|pdf\|pre\|qty\|ol\|qc\|q\)\>"
+syn match idocDirective "@\%(script_generate\|selectquestion\|references\|signcheck\|signfield\|scanform\|settings\|shellbox\|signdate\|smartart\|solution\|section\|shuffle\|remark\|repeat\|reveal\|rotate\|rubric\|shader\|sketch\|slider\|right\|scale\|shape\|since\|slide\|repl\|rept\|rule\|sign\|size\|snip\|ref\|row\|say\|set\|sim\|sc\|si\|s\)\>"
+syn match idocDirective "@\%(subsubsection\|spreadsheet\|subsection\|titleslide\|textstyle\|titlepage\|tolerance\|subtitle\|teacher\|theorem\|strong\|studio\|tabbed\|toggle\|staff\|style\|table\|tests\|theme\|timed\|timer\|title\|topic\|value\|step\|text\|todo\|tool\|unit\|sub\|sup\|tab\|toc\|tol\|use\|val\|ta\|ul\|up\|u\)\>"
+syn match idocDirective "@\%(variantlabel\|visual_debug\|visualdebug\|watermark\|verbatim\|var_noc\|version\|weights\|vdebug\|vspace\|widget\|vfill\|video\|verb\|view\|week\|wide\|var\)\>"
 syn match idocStructural "@\%(subsubsection\|subsection\|titleslide\|abstract\|section\|slide\|title\|deck\)\>"
 syn match idocCloser "@\%(endlikert5\|endshuffle\|endblock\|endtable\|endcell\|endpage\|endpick\|endpool\|endquiz\|endsnip\|enddef\|endrow\|endqc\|end\|e\)\>"
 
 " Question kinds, right after @q(
-syn match idocQKind "\%(@q(\s*\)\@<=\%(unordered\|markdraw\|formula\|likert5\|moddraw\|slider\|essay\|match\|order\|range\|draw\|hmc\|mad\|mah\|mav\|mcd\|mch\|mcv\|vmc\|eq\|fc\|fn\|fr\|uo\|c\|e\|f\|m\|n\)\>"
+syn match idocQKind "\%(@q(\s*\)\@<=\%(unordered\|markdraw\|formula\|likert5\|moddraw\|slider\|essay\|match\|order\|range\|draw\|kmap\|hmc\|mad\|mah\|mav\|mcd\|mch\|mcv\|vmc\|eq\|fc\|fn\|fr\|uo\|c\|e\|f\|m\|n\)\>"
 
 " Arguments: key= inside a directive head, and quoted strings.
 syn match idocArgKey "\<\h\w*\ze\s*=" contained
