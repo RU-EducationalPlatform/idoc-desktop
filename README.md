@@ -51,13 +51,13 @@ Take the newest build from **[Releases](../../releases/latest)**.
 <!-- stats:start -->
 ### Downloads
 
-| Platform | v1.1.4 | All releases |
+| Platform | v1.1.6 | All releases |
 |---|---:|---:|
-| macOS | 0 | 5 |
-| Windows | 0 | 3 |
-| Linux | 0 | 2 |
+| macOS | 0 | 13 |
+| Windows | 0 | 22 |
+| Linux | 0 | 7 |
 | Early testers | | 10 |
-| **Total** | **0** | **20** |
+| **Total** | **0** | **52** |
 
 <img src="stats/releases.svg" alt="Installer downloads per release, last 12 releases" width="640">
 
