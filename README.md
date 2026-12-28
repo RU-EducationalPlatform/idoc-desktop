@@ -51,7 +51,7 @@ Take the newest build from **[Releases](../../releases/latest)**.
 <!-- stats:start -->
 ### Downloads
 
-| Platform | v1.1.7 | All releases |
+| Platform | v1.1.8 | All releases |
 |---|---:|---:|
 | macOS | 0 | 13 |
 | Windows | 0 | 22 |
